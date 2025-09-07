@@ -6,7 +6,6 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { authService } from "@/lib/auth";
-import { X } from "lucide-react";
 
 interface AuthModalProps {
   type: 'login' | 'signup' | null;
@@ -84,14 +83,9 @@ export default function AuthModal({ type, onClose }: AuthModalProps) {
     <Dialog open={!!type} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-md" data-testid="modal-auth">
         <DialogHeader>
-          <div className="flex justify-between items-center">
-            <DialogTitle data-testid="text-auth-title">
-              {type === 'login' ? 'Login' : 'Create Account'}
-            </DialogTitle>
-            <Button variant="ghost" size="sm" onClick={onClose} data-testid="button-close-modal">
-              <X className="h-4 w-4" />
-            </Button>
-          </div>
+          <DialogTitle data-testid="text-auth-title">
+            {type === 'login' ? 'Login' : 'Create Account'}
+          </DialogTitle>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
