@@ -35,13 +35,13 @@ export default function Navbar() {
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center space-x-8">
               <Link href="/">
-                <a className={`font-medium transition-colors ${
+                <span className={`font-medium transition-colors cursor-pointer ${
                   location === '/' 
                     ? 'text-primary' 
                     : 'text-foreground hover:text-primary'
                 }`}>
                   Browse Cars
-                </a>
+                </span>
               </Link>
               <a href="#how-it-works" className="text-foreground hover:text-primary font-medium transition-colors">
                 How It Works
@@ -111,7 +111,7 @@ export default function Navbar() {
             <div className="md:hidden border-t border-border py-4">
               <div className="flex flex-col space-y-4">
                 <Link href="/">
-                  <a className="text-foreground hover:text-primary font-medium">Browse Cars</a>
+                  <span className="text-foreground hover:text-primary font-medium cursor-pointer">Browse Cars</span>
                 </Link>
                 <a href="#how-it-works" className="text-foreground hover:text-primary font-medium">
                   How It Works
